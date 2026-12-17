@@ -1,0 +1,956 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 288px;
+}
+
+.hero__pattern {
+  position: absolute;
+  bottom: -234px;
+  left: 50%;
+  width: 1472px;
+  height: 828px;
+  max-width: none;
+  transform: translateX(calc(-50% + 7px));
+  pointer-events: none;
+}
+
+/* Inline SVG fills the strip box exactly like the former <img> */
+.hero__pattern svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 56px;
+}
+
+.hero__content {
+  max-width: 502px;
+  padding-top: 70px;
+}
+
+.hero__title {
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 73px;
+  text-transform: capitalize;
+  color: var(--color-ink);
+}
+
+.hero__title .hero__accent {
+  color: var(--color-pink);
+}
+
+.hero__text {
+  max-width: 480px;
+  margin-top: 33px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: capitalize;
+  color: var(--color-ink);
+}
+
+.hero__text strong {
+  font-weight: 700;
+  color: var(--color-purple);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.hero__subtitle {
+  margin-top: 98px;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.23;
+  text-transform: capitalize;
+  /* nav "Platform" target: same breathing room as the section targets (their top padding) */
+  scroll-margin-top: var(--section-half);
+}
+
+/* Figma: 2 tags on the first row, 3 on the second (wider than the text column) */
+.hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  width: 680px;
+  max-width: calc(100vw - 64px);
+  gap: 11px 14px;
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 166px;
+  height: 45px;
+  padding: 0 16px;
+  border: 1px solid var(--color-purple-deep);
+  border-radius: 36px;
+  font-size: 18px;
+  line-height: 1.23;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.hero__tag--active {
+  border-color: var(--color-lilac);
+  background: var(--color-lilac);
+  color: var(--color-ink-strong);
+}
+
+/* Arrow glyph used in two cards */
+.hero-arrow {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31.547px;
+  height: 31.547px;
+}
+
+.hero-arrow img {
+  width: 46.24px;
+  height: 23.93px;
+  max-width: none;
+  transform: rotate(-45deg);
+}
+
+/* ---------- Collage: mobile-first (stacked cards) ---------- */
+.collage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.collage__union {
+  display: none;
+}
+
+.collage h3 {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.23;
+  text-transform: capitalize;
+}
+
+.collage__card {
+  position: relative;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--color-card-peach);
+}
+
+/* Liquid background of the stacked (phone) cards: an SVG twin of the card's own rounded
+   rectangle, painted behind the content. It takes over from the CSS background only once drawn
+   (`.has-liquid-bg` is added before the first paint), so the cards look exactly the same. */
+.collage__card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.collage__card.has-liquid-bg {
+  background: transparent;
+}
+
+.collage__card p {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-transform: capitalize;
+  color: var(--color-muted);
+}
+
+.collage__card--ai {
+  padding-top: 84px;
+}
+
+.collage__sparkle {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  width: 47px;
+  height: 47px;
+}
+
+.collage__ai-arrow {
+  top: 26px;
+  right: 24px;
+}
+
+.collage__card--panel {
+  padding-right: 96px;
+}
+
+.collage__starburst {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 67.17px;
+  height: 67.17px;
+}
+
+.collage__photo {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 27px 27px 0 0;
+  background: #f7c600;
+}
+
+.collage__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.collage__dark {
+  position: relative;
+  padding: 24px;
+  border-radius: 0 0 24px 24px;
+  background: var(--color-card-dark);
+  color: var(--color-white);
+}
+
+.collage__dark h3 {
+  max-width: 230px;
+  font-weight: 400;
+  font-size: 26px;
+}
+
+.collage__dark h3 span {
+  display: block;
+}
+
+.collage__dark p {
+  margin-top: 9px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+.collage__dark-arrow {
+  top: 28px;
+  right: 24px;
+}
+
+.collage__avatars {
+  position: relative;
+  width: 183px;
+  height: 62.2px;
+}
+
+.collage__avatar,
+.collage__play {
+  position: absolute;
+  top: 0;
+  width: 62.197px;
+  height: 62.197px;
+}
+
+.collage__avatar--1 {
+  left: 0;
+}
+.collage__avatar--2 {
+  left: 42.37px;
+}
+.collage__avatar--3 {
+  left: 78.42px;
+}
+
+.collage__play {
+  left: 120.79px;
+  transition: transform 0.15s ease;
+}
+
+.collage__play:hover {
+  transform: scale(1.06);
+}
+
+.collage__play-icon {
+  position: absolute;
+  top: 9.02px;
+  left: 9.91px;
+  width: 43.268px;
+  height: 43.268px;
+  transform: rotate(90deg);
+}
+
+.collage__play-icon img {
+  position: absolute;
+  top: 10.42%;
+  left: 14.31%;
+  width: 71.38%;
+  height: 64.58%;
+}
+
+.collage__audience {
+  padding: 8px 0;
+}
+
+.collage__audience h3 {
+  max-width: 256px;
+  margin-top: 19px;
+  font-weight: 400;
+  font-size: 21.634px;
+}
+
+.collage__audience p {
+  max-width: 240px;
+  margin-top: 5px;
+  font-size: 12.62px;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+/* ---------- Collage: design layout (absolute composition) ---------- */
+@media (min-width: 900px) {
+  .collage {
+    position: relative;
+    display: block;
+    width: 810px;
+    height: 650px;
+    margin: 48px auto 40px;
+  }
+
+  .collage__union {
+    position: absolute;
+    top: 91px;
+    left: 0;
+    display: block;
+    width: 468px;
+    height: 507px;
+  }
+
+  .collage__card {
+    position: absolute;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  /* Wide layout: the connected union shape is the cards' background instead */
+  .collage__card-bg {
+    display: none;
+  }
+
+  .collage__card--ai {
+    top: 91px;
+    left: 0;
+    width: 240px;
+    padding: 75px 0 0 18px;
+  }
+
+  .collage__card--ai h3 {
+    width: 223px;
+  }
+
+  .collage__card--ai p {
+    width: 212px;
+  }
+
+  .collage__sparkle {
+    top: 17px;
+    left: 33px;
+  }
+
+  .collage__ai-arrow {
+    top: 26px;
+    right: auto;
+    left: 185.25px;
+  }
+
+  .collage__card--panel {
+    top: 359.67px;
+    left: 245.9px;
+    width: 210px;
+    padding: 47.33px 0 0;
+  }
+
+  .collage__card--panel h3 {
+    width: 165.75px;
+  }
+
+  .collage__card--panel p {
+    width: 207px;
+  }
+
+  .collage__starburst {
+    top: 0;
+    right: auto;
+    left: 139.77px;
+  }
+
+  .collage__expert {
+    position: absolute;
+    top: 0;
+    left: 269.75px;
+    width: 541px;
+    height: 328.25px;
+  }
+
+  .collage__photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 217.75px;
+    height: 328.25px;
+    border-radius: 27.083px 27.083px 0 0;
+    background: none;
+  }
+
+  /* the photo fills the unchanged frame; cover keeps its proportions, the crop keeps the face
+     and the laptop (face ≈23%, laptop ≈45–60% of the photo's height) */
+  .collage__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  .collage__dark {
+    position: absolute;
+    top: 57.42px;
+    left: 1.08px;
+    width: 539.5px;
+    height: 269.75px;
+    padding: 30.33px 32px 0 236px;
+    border-radius: 31.417px;
+  }
+
+  .collage__dark h3 {
+    width: 225.33px;
+  }
+
+  .collage__dark p {
+    width: 256.75px;
+  }
+
+  .collage__dark-arrow {
+    top: 71.08px;
+    right: auto;
+    left: 487.75px;
+  }
+
+  .collage__audience {
+    position: absolute;
+    top: 441.01px;
+    left: 554px;
+    width: 256px;
+    padding: 0;
+  }
+
+  .collage__audience h3 {
+    width: 256px;
+  }
+}
+
+/* ---------- Side-by-side hero (laptops and desktops, ≥1080px) ----------
+   The approved 1440 composition: text column at the left, collage at x 560 beside it.
+   Below 1440 the WHOLE composition (headline, text, buttons, tags, collage) is scaled as one,
+   with --hero-zoom = width / 1440 (computed in Hero.tsx), via CSS `zoom`: layout is recomputed at
+   that size (crisp text, the Hero's height follows), so proportions never change. It stops at
+   1080px (zoom 0.75, card body text 9px); below that the stacked tablet layout takes over.
+   The text keeps the header's left edge (--hero-pad / zoom = the logo's x). */
+@media (min-width: 1080px) {
+  .hero {
+    min-height: calc(var(--nav-h, 96px) + 774px * var(--hero-zoom, 1) + 288px); /* 1158 at 1440 */
+  }
+
+  .hero__inner {
+    zoom: var(--hero-zoom, 1);
+    padding: 0 calc(var(--hero-pad, 56px) / var(--hero-zoom, 1));
+  }
+
+  .collage {
+    position: absolute;
+    top: 101px;
+    left: 560px;
+    margin: 0;
+  }
+}
+
+/* The header's side padding below 1280 */
+@media (max-width: 1279px) {
+  .hero {
+    --hero-pad: 32px;
+  }
+
+  .hero__inner {
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 1080px) and (max-width: 1279px) {
+  .hero__inner {
+    padding: 0 calc(32px / var(--hero-zoom, 1));
+  }
+}
+
+/* 1080–1199: the header is in its compact (menu button) form, 16px from the edge */
+@media (min-width: 1080px) and (max-width: 1199px) {
+  .hero__inner {
+    padding: 0 calc(16px / var(--hero-zoom, 1));
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-bottom: 260px;
+  }
+
+  .hero__inner {
+    padding: 0 16px;
+  }
+
+  .hero__content {
+    padding-top: 40px;
+  }
+
+  .hero__title {
+    font-size: 40px;
+    line-height: 1.15;
+  }
+
+  .hero__subtitle {
+    margin-top: 56px;
+    font-size: 26px;
+  }
+
+  .hero__tags {
+    flex-direction: column;
+    width: auto;
+  }
+}
+
+/* =====================================================================
+   Entrance motion (plays once on load) + hover refinements + idle life.
+   Final keyframes equal the resting styles, so the settled hero is identical
+   to the static design. Uses the individual translate/scale/rotate properties,
+   which compose with existing transforms (pattern centring, arrow rotation,
+   button hover) instead of overriding them.
+   ===================================================================== */
+
+/* Everything after the headline is timed from --type-end (when its last character appears).
+   The default reproduces the original timings when the headline isn't typed. */
+.hero {
+  --type-end: 600ms;
+}
+
+/* ---- Typewriter headline ----
+   Every character is always laid out; untyped ones are only `visibility: hidden`, so line
+   breaks, colours and the headline's box never change while typing. The text is
+   pre-capitalised in JS, so CSS capitalisation is off here (identical result, and no
+   dependence on how browsers capitalise across per-character spans). */
+.hero__title.is-typing {
+  text-transform: none;
+}
+
+.hero-type__ch {
+  position: relative;
+}
+
+/* Caret: a thin bar in the current text colour just after the latest typed character.
+   It's absolutely positioned, so it never takes up space. */
+.hero-type__ch::after,
+.hero-type__ch.is-first::before {
+  content: '';
+  position: absolute;
+  top: 0.2em;
+  bottom: 0.16em;
+  left: 100%;
+  width: 0.055em;
+  margin-left: 0.03em;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0;
+  visibility: visible; /* shown even while its own character is still hidden */
+  pointer-events: none;
+}
+
+.hero-type__ch.is-first::before {
+  left: 0;
+  margin-left: -0.03em;
+}
+
+/* Hidden until their turn (only while JS runs the entrance) */
+.hero.is-waiting :is(.hero__title, .hero__text, .hero__actions .btn, .hero__subtitle, .hero__tag),
+.hero.visual-waiting
+  :is(
+    .collage__union,
+    .collage__card,
+    .collage__dark,
+    .collage__photo,
+    .collage__avatar,
+    .collage__play,
+    .collage__audience h3,
+    .collage__audience p
+  ) {
+  opacity: 0;
+}
+
+/* ---- Text sequence ---- */
+/* Typewriter: each character appears at its --t; its caret shows until the next one appears;
+   the caret before the first character blinks once, the one after the last blinks out. */
+.hero.is-playing .hero-type__ch {
+  visibility: hidden;
+  animation: hero-type-in 1ms linear calc(var(--t) * 1ms) forwards;
+}
+
+.hero.is-playing .hero-type__ch::after {
+  animation: hero-caret-on calc(var(--d) * 1ms) step-end calc(var(--t) * 1ms);
+}
+
+/* The blink's "on" half ends just before the first character appears (--type-start, minus
+   10ms: less than one frame), so the start-of-line caret and the first character's caret are
+   never shown together */
+.hero.is-playing .hero-type__ch.is-first::before {
+  animation: hero-caret-blink calc(var(--type-start, 200ms) * 2 - 20ms) step-end 0ms 1;
+}
+
+.hero.is-playing .hero-type__ch.is-last::after {
+  animation: hero-caret-blink 520ms step-end calc(var(--t) * 1ms) 3;
+}
+
+/* Fallback when the headline isn't typed (font too slow): one gentle rise */
+.hero.is-playing .hero__title:not(.is-typing) {
+  --rise: 24px;
+  animation: hero-rise 800ms var(--ease-out) 100ms both;
+}
+
+.hero.is-playing .hero__text {
+  --rise: 16px;
+  animation: hero-rise 700ms var(--ease-out) calc(var(--type-end) - 150ms) both;
+}
+
+.hero.is-playing .hero__actions .btn {
+  --rise: 20px;
+  animation: hero-rise 800ms var(--ease-out) var(--type-end) both;
+}
+
+.hero.is-playing .hero__actions .btn + .btn {
+  animation-delay: calc(var(--type-end) + 80ms);
+}
+
+.hero.is-playing .hero__subtitle {
+  --rise: 16px;
+  animation: hero-rise 700ms var(--ease-out) calc(var(--type-end) + 150ms) both;
+}
+
+.hero.is-playing .hero__tag {
+  --rise: 14px;
+  animation: hero-rise 600ms var(--ease-out) both;
+}
+.hero.is-playing .hero__tag:nth-child(1) {
+  animation-delay: calc(var(--type-end) + 240ms);
+}
+.hero.is-playing .hero__tag:nth-child(2) {
+  animation-delay: calc(var(--type-end) + 300ms);
+}
+.hero.is-playing .hero__tag:nth-child(3) {
+  animation-delay: calc(var(--type-end) + 360ms);
+}
+.hero.is-playing .hero__tag:nth-child(4) {
+  animation-delay: calc(var(--type-end) + 420ms);
+}
+.hero.is-playing .hero__tag:nth-child(5) {
+  animation-delay: calc(var(--type-end) + 480ms);
+}
+
+/* ---- Visual sequence (--visual-shift < 0 when played on scroll, e.g. phones) ---- */
+.hero.visual-playing .collage__union {
+  animation: hero-scale-in 800ms var(--ease-out) calc(300ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .collage__card--ai {
+  --rise: 12px;
+  animation: hero-rise 700ms var(--ease-out) calc(400ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .collage__card--panel {
+  --rise: 12px;
+  animation: hero-rise 700ms var(--ease-out) calc(480ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .collage__dark {
+  --rise: 16px;
+  animation: hero-rise 800ms var(--ease-out) calc(450ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .collage__photo {
+  animation: hero-fade 800ms var(--ease-out) calc(450ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .collage__photo img {
+  animation: hero-settle 1100ms var(--ease-out) calc(450ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .collage__sparkle img {
+  animation: hero-pop 500ms var(--ease-out) calc(850ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .collage__starburst img {
+  animation: hero-pop 500ms var(--ease-out) calc(900ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .hero-arrow {
+  animation: hero-arrow-in 400ms var(--ease-out) calc(1000ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .collage__avatar--1 {
+  animation: hero-pop-soft 400ms var(--ease-out) calc(1000ms + var(--visual-shift)) both;
+}
+.hero.visual-playing .collage__avatar--2 {
+  animation: hero-pop-soft 400ms var(--ease-out) calc(1070ms + var(--visual-shift)) both;
+}
+.hero.visual-playing .collage__avatar--3 {
+  animation: hero-pop-soft 400ms var(--ease-out) calc(1140ms + var(--visual-shift)) both;
+}
+.hero.visual-playing .collage__play {
+  animation: hero-pop-soft 400ms var(--ease-out) calc(1210ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .collage__audience h3 {
+  --rise: 12px;
+  animation: hero-rise 500ms var(--ease-out) calc(1200ms + var(--visual-shift)) both;
+}
+
+.hero.visual-playing .collage__audience p {
+  --rise: 12px;
+  animation: hero-rise 500ms var(--ease-out) calc(1260ms + var(--visual-shift)) both;
+}
+
+/* The geometric strip is choreographed shape by shape with GSAP (HeroPattern.tsx) */
+
+/* ---- Idle life (after the entrance): very slow, paused off-screen ---- */
+/* A running transform animation gets its own compositor layer, and Chrome then also layers
+   content painted after it (card text, the nav), softening that text's anti-aliasing.
+   So each animated shape sits in its own small paint-contained wrapper, painted after the
+   card text (z-index 2). The 6px padding / -6px margin give the float and rotation room
+   without moving the shape: the image stays exactly where it was. */
+.collage__starburst,
+.collage__sparkle {
+  z-index: 2;
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 6px;
+  margin: -6px;
+  contain: paint;
+}
+
+.collage__sparkle img {
+  width: 47px;
+  height: 47px;
+}
+
+.collage__starburst img {
+  width: 67.17px;
+  height: 67.17px;
+}
+
+.hero.visual-done .collage__starburst img {
+  animation: hero-spin 60s linear infinite;
+}
+
+.hero.visual-done .collage__sparkle img {
+  animation: hero-float 3s var(--ease-in-out) infinite alternate; /* 6s up-and-down cycle */
+}
+
+.hero.is-offscreen :is(.collage__starburst, .collage__sparkle) img {
+  animation-play-state: paused;
+}
+
+/* ---- Static hero (reduced motion, returning visit in this session, deep link) ----
+   The complete hero, immediately: no intro, no entrance, no nav fade. */
+.hero--static .nav {
+  animation: none;
+}
+
+/* ---- Keyboard access during the intro ----
+   Controls are focusable while the intro plays (and a key press skips it); never leave a
+   focused control invisible: show it at once. */
+.hero:is(.is-waiting, .is-playing) .hero__actions .btn:focus-visible,
+.hero:is(.visual-waiting, .visual-playing) .collage__play:focus-visible {
+  opacity: 1;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero :is(.collage__starburst, .collage__sparkle) img {
+    animation: none !important;
+  }
+}
+
+/* ---- Hover refinements (hero CTAs and cards only) ---- */
+.hero__actions .btn {
+  transition:
+    transform var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out),
+    filter 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.hero__actions .btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero__actions .btn--primary:hover {
+  box-shadow: 0 14px 28px -12px rgba(255, 104, 18, 0.65);
+}
+
+.hero__actions .btn--dark:hover {
+  box-shadow: 0 14px 28px -14px rgba(19, 19, 19, 0.6);
+}
+
+.hero__actions .btn:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 90ms;
+}
+
+.hero-arrow {
+  transition: translate var(--dur-hover) var(--ease-out);
+}
+
+.collage__card--ai:hover .collage__ai-arrow,
+.collage__dark:hover .collage__dark-arrow {
+  translate: 3px -3px;
+}
+
+/* ---- Keyframes ---- */
+@keyframes hero-type-in {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Visible for the whole animation (fill: none), hidden again afterwards */
+@keyframes hero-caret-on {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-caret-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 20px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-scale-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    scale: 1.04;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+    rotate: -20deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes hero-pop-soft {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes hero-arrow-in {
+  from {
+    opacity: 0;
+    translate: -6px 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes hero-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes hero-float {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -4px;
+  }
+}

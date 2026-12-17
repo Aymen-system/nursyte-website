@@ -1,0 +1,9 @@
+/* Integration fix for the exported Login package (its own files stay unchanged).
+ * ≤860px the decorative panel should shrink to a 120px strip above the form; the export's
+ * `.nsl-art { flex: 1 }` (flex-basis 0) wins over its `height: 120px` in the auto-height column,
+ * collapsing the strip to 0. Same fix as the Sign Up page (SignUpRoute.css). */
+@media (max-width: 860px) {
+  .nsl-su .nsl-art {
+    flex: 0 0 120px;
+  }
+}

@@ -1,0 +1,274 @@
+.solutions {
+  position: relative;
+  overflow: hidden;
+  padding: var(--section-half) 24px;
+}
+
+.solutions__inner {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.solutions__content {
+  max-width: 563px;
+}
+
+.solutions__eyebrow {
+  font-weight: 500;
+  font-size: 22.552px;
+  text-transform: capitalize;
+  color: var(--color-pink);
+}
+
+.solutions__title {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 80.81px;
+  line-height: 84.569px;
+  text-transform: capitalize;
+  color: var(--color-ink);
+}
+
+.solutions__text {
+  max-width: 539px;
+  margin-top: 31px;
+  font-size: 30.069px;
+  line-height: 1.5;
+  text-transform: capitalize;
+  color: var(--color-ink);
+}
+
+.solutions__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 21.612px;
+  margin-top: 42px;
+}
+
+.solutions__actions .btn {
+  min-width: 199.095px;
+  height: 56.92px;
+  border-radius: 16.865px;
+  font-size: 15.034px;
+}
+
+.solutions__actions .btn--dark {
+  background: #000;
+}
+
+/* ---------- Visual: mobile-first (stacked cards) ---------- */
+.solutions__visual {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.solutions__pattern {
+  display: none;
+}
+
+.objective-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11.276px;
+  padding: 32px 24px 36px;
+  border-radius: 37.586px;
+  background: var(--color-white);
+}
+
+.objective-card__eyebrow {
+  font-weight: 500;
+  font-size: 22.552px;
+  text-transform: capitalize;
+  color: var(--color-purple-deep);
+}
+
+.objective-card__title {
+  font-weight: 500;
+  font-size: 30.069px;
+  line-height: 1.5;
+  text-transform: capitalize;
+  color: #000;
+}
+
+.objective-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 19.733px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.objective-card__list li {
+  display: flex;
+  align-items: center;
+  gap: 25.371px;
+  height: 56.379px;
+  padding: 0 30.069px;
+  border-radius: 18.793px;
+  background: var(--color-bg);
+  font-size: 18.793px;
+  text-transform: capitalize;
+  color: var(--color-ink);
+}
+
+.objective-card__list img {
+  flex-shrink: 0;
+  width: 19.733px;
+  height: 19.733px;
+}
+
+.synthesis-card {
+  padding: 21.612px 24px 40px 24.431px;
+  border-radius: 37.586px;
+  background: var(--color-ink);
+}
+
+.synthesis-card__eyebrow {
+  font-weight: 500;
+  font-size: 18.793px;
+  text-transform: capitalize;
+  color: var(--color-orange);
+}
+
+.synthesis-card__title {
+  max-width: 302.568px;
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: 28.19px;
+  line-height: 1.5;
+  text-transform: capitalize;
+  color: var(--color-white);
+}
+
+.synthesis-card__text {
+  max-width: 321.361px;
+  margin-top: 12px;
+  font-weight: 500;
+  font-size: 18.793px;
+  line-height: 1.5;
+  text-transform: capitalize;
+  color: #848484;
+}
+
+/* ---------- Visual: design composition (absolute) ---------- */
+@media (min-width: 720px) {
+  .solutions__visual {
+    position: relative;
+    display: block;
+    width: 653px;
+    height: 734px;
+    margin: 48px auto 0;
+  }
+
+  .solutions__pattern {
+    position: absolute;
+    top: 0;
+    left: 221.76px;
+    display: block;
+    width: 563.605px;
+    height: 379.009px;
+    max-width: none;
+  }
+
+  .objective-card {
+    position: absolute;
+    top: 80.81px;
+    left: 0;
+    width: 495.197px;
+    height: 502.714px;
+    padding: 40.405px 30.069px 46.043px 29.129px;
+  }
+
+  .synthesis-card {
+    position: absolute;
+    top: 375.86px;
+    left: 295.05px;
+    width: 358.008px;
+    height: 358.008px;
+    padding: 21.612px 12.215px 0 24.431px;
+  }
+
+  .synthesis-card__text {
+    margin-top: 12px;
+  }
+}
+
+/* Side-by-side (desktop) */
+@media (min-width: 1280px) {
+  .solutions {
+    padding: var(--section-half) 0;
+  }
+
+  /* --solutions-scale: 1 from 1440 (the design); below, the cards are scaled to the room between
+     the text column (anchor x 709, as designed) and the design's 78px right margin (computed in
+     Solutions.tsx), so they never run off the edge. The block keeps its scaled height. */
+  .solutions__inner {
+    min-height: calc(126px + 734px * var(--solutions-scale, 1)); /* cards: 126px offset + 734px */
+    padding-left: 58.9px;
+  }
+
+  .solutions__visual {
+    position: absolute;
+    top: 126px;
+    left: 709px;
+    margin: 0;
+    transform: scale(var(--solutions-scale, 1));
+    transform-origin: top left;
+  }
+}
+
+@media (min-width: 1440px) {
+  .solutions__visual {
+    transform: none; /* the design itself, untouched */
+  }
+}
+
+@media (max-width: 1279px) {
+  .solutions__title {
+    font-size: 64px;
+    line-height: 68px;
+  }
+}
+
+@media (max-width: 640px) {
+  .solutions {
+    padding: var(--section-half) 16px;
+  }
+
+  .solutions__eyebrow {
+    font-size: 18px;
+  }
+
+  .solutions__title {
+    font-size: 42px;
+    line-height: 1.1;
+  }
+
+  .solutions__text {
+    margin-top: 20px;
+    font-size: 20px;
+  }
+
+  .solutions__actions {
+    margin-top: 32px;
+  }
+
+  .solutions__actions .btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .objective-card__title {
+    font-size: 24px;
+  }
+
+  .objective-card__list li {
+    padding: 0 20px;
+    gap: 16px;
+    font-size: 16px;
+  }
+}

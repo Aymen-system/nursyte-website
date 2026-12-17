@@ -1,0 +1,490 @@
+.features {
+  position: relative;
+  /* clip (not hidden): same clipping, but not a scroll container, so focusing or scrolling the
+     wheel into view can never shift the section's content inside its box */
+  overflow: clip;
+  /* the white surface continues from the product preview above (whose own bottom padding is 56px) */
+  padding: calc(var(--section-space) - 56px) 24px var(--section-half);
+  background: linear-gradient(to bottom, var(--color-white) 0 719px, var(--color-bg) 719px);
+}
+
+.features__header {
+  text-align: center;
+}
+
+.features__title {
+  position: relative;
+  z-index: 0;
+  font-family: var(--font-sora);
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 60px;
+  color: #000;
+}
+
+.features__title span {
+  position: relative;
+  display: inline-block;
+}
+
+.features__title span::after {
+  content: '';
+  position: absolute;
+  top: 49px;
+  left: -12px;
+  width: 261.358px;
+  height: 20.7677px;
+  background: url('/assets/underline.svg') no-repeat center / 100% 100%;
+  z-index: -1;
+}
+
+.features__lead {
+  max-width: 600px;
+  margin: 24px auto 0;
+  font-family: var(--font-sora);
+  font-size: 16px;
+  color: #000;
+  opacity: 0.7;
+}
+
+.features__body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 1286px;
+  margin: 33px auto 0;
+}
+
+/* Masked image composite */
+.features__media {
+  position: relative;
+  flex-shrink: 0;
+  width: 594px;
+  aspect-ratio: 594 / 770;
+}
+
+.features__backdrop,
+.features__photo {
+  position: absolute;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.features__backdrop {
+  top: 0;
+  left: 0;
+  width: 99.16%;
+  height: 97.65%;
+  background: var(--color-bg);
+  -webkit-mask-image: url('/assets/mask-backdrop.svg');
+  mask-image: url('/assets/mask-backdrop.svg');
+}
+
+.features__photo {
+  top: 2.34%;
+  left: 7.58%;
+  width: 92.54%;
+  height: 97.65%;
+  overflow: hidden;
+  -webkit-mask-image: url('/assets/mask-photo.svg');
+  mask-image: url('/assets/mask-photo.svg');
+}
+
+/* The photo fills the masked frame; cover trims ~4% per side, the woman, laptop and ribbons stay in */
+.features__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* Cards column */
+.features__column {
+  position: relative;
+  width: 598.64px;
+  padding-top: 67px;
+}
+
+.features__ghosts {
+  position: absolute;
+  top: 29px;
+  left: 105.5px;
+  width: 598.64px;
+  pointer-events: none;
+}
+
+.features__ghost {
+  position: absolute;
+  left: 0;
+  width: 598.5px;
+  height: 173.5px;
+  border-radius: 23.183px;
+  opacity: 0.1;
+}
+
+.features__ghost--pink {
+  top: 0;
+  background: var(--color-pink);
+}
+
+.features__ghost--lavender {
+  top: 198.18px;
+  background: var(--color-lavender);
+}
+
+.features__ghost--peach {
+  top: 396.69px;
+  left: 0.47px;
+  height: 76.3px;
+  background: var(--color-peach);
+}
+
+/* ---------- Vertical feature wheel ----------
+   Three card slots, same footprint as the former static list (3 cards + 2 gaps).
+   At rest every card is flat: only `translate` places it (by --pos, -2..2, 0 = active).
+   While a card moves, a one-shot keyframe adds a wheel tilt + slight depth that start
+   and end at neutral, so nothing 3D remains once it settles. GPU-friendly properties only. */
+.feature-wheel {
+  --card-h: 173.5px;
+  --gap: 24.6px;
+  --step: calc(var(--card-h) + var(--gap));
+  --tilt: 16deg; /* drum angle per slot, applied only mid-move */
+  --depth: 0.05; /* scale dip per slot of distance from center, applied only mid-move */
+  --duration: 0.9s;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --fade: 36px; /* soft exit band beyond the 3 slots; the CTA buttons start 39.8px below */
+  --exit-blur: 6px; /* cards leaving the 3 slots soften, subtly */
+
+  position: relative;
+  height: calc(3 * var(--card-h) + 2 * var(--gap));
+  touch-action: pan-y; /* vertical finger movement keeps scrolling the page */
+  outline: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.feature-wheel.is-dragging {
+  cursor: grabbing;
+}
+
+.feature-wheel:focus-visible {
+  outline: 3px solid var(--color-purple);
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+.feature-wheel__track {
+  /* The cards' layer reaches --fade beyond the 3 slots and is masked there: cards leaving the
+     wheel dissolve into the background and are fully gone before the CTA buttons. A mask
+     flattens 3D, so the perspective lives here, directly on the cards' parent (same result). */
+  position: absolute;
+  inset: calc(-1 * var(--fade)) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 1400px;
+  /* its own compositor layer: the mask is then applied by the GPU, instead of the whole masked
+     surface being repainted on every frame while a leaving card's blur animates */
+  will-change: transform;
+  -webkit-mask-image: var(--wheel-mask);
+  mask-image: var(--wheel-mask);
+  --wheel-mask: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.12) calc(var(--fade) * 0.3),
+    rgba(0, 0, 0, 0.5) calc(var(--fade) * 0.62),
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    rgba(0, 0, 0, 0.5) calc(100% - var(--fade) * 0.62),
+    rgba(0, 0, 0, 0.12) calc(100% - var(--fade) * 0.3),
+    transparent 100%
+  );
+  /* Mid-move, tilted cards briefly dip behind this element's plane; let clicks through to them */
+  pointer-events: none;
+}
+
+/* Scoped under .feature-wheel so it wins over the shared .feature-card rule below */
+.feature-wheel .feature-wheel__card {
+  position: absolute;
+  top: calc(var(--fade) + var(--step));
+  left: 0;
+  right: 0;
+  height: var(--card-h);
+  min-height: 0;
+  /* Resting state: a flat 2D offset only (no rotation, depth or perspective distortion) */
+  translate: 0 calc(var(--pos) * var(--step));
+  rotate: none;
+  scale: none;
+  opacity: 0.78;
+  filter: none;
+  transition:
+    translate var(--duration) var(--ease),
+    rotate var(--duration) var(--ease),
+    scale var(--duration) var(--ease),
+    opacity var(--duration) var(--ease),
+    filter var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+  will-change: translate, rotate, scale, opacity, filter;
+  backface-visibility: hidden;
+  user-select: none;
+  pointer-events: auto;
+  cursor: inherit;
+}
+
+.feature-wheel .feature-wheel__card.is-active {
+  opacity: 1;
+  box-shadow: 0 18px 40px rgba(19, 19, 19, 0.14);
+}
+
+/* While dragging, cards track the pointer directly (no easing lag, no keyframed tilt).
+   On release these rules drop away and the transitions above ease everything into its slot. */
+.feature-wheel.is-dragging .feature-wheel__card {
+  transition: none;
+  animation: none;
+}
+
+.feature-wheel .feature-wheel__card.is-hidden {
+  opacity: 0;
+  filter: blur(var(--exit-blur));
+  pointer-events: none;
+}
+
+/* Temporary wheel tilt during a move. Two identical keyframes, alternated per move, so the
+   animation restarts every time. Peaks while the card travels fastest, then eases back to
+   exactly neutral (no fill-mode), matching the flat resting state. */
+.feature-wheel .feature-wheel__card.is-moving-a {
+  animation: feature-wheel-tilt-a var(--duration) linear;
+}
+
+.feature-wheel .feature-wheel__card.is-moving-b {
+  animation: feature-wheel-tilt-b var(--duration) linear;
+}
+
+@keyframes feature-wheel-tilt-a {
+  0% {
+    rotate: x 0deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  30% {
+    rotate: x calc(var(--tilt-peak) * var(--tilt));
+    scale: calc(1 - var(--depth-peak) * var(--depth));
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  100% {
+    rotate: x 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes feature-wheel-tilt-b {
+  0% {
+    rotate: x 0deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  30% {
+    rotate: x calc(var(--tilt-peak) * var(--tilt));
+    scale: calc(1 - var(--depth-peak) * var(--depth));
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  100% {
+    rotate: x 0deg;
+    scale: 1;
+  }
+}
+
+/* Card jumping from one end of the loop to the other: move instantly while invisible */
+.feature-wheel .feature-wheel__card.is-wrapping {
+  transition: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-wheel .feature-wheel__card {
+    transition: opacity 0.25s linear;
+    animation: none !important;
+  }
+}
+
+.feature-card {
+  position: relative;
+  min-height: 173.5px;
+  padding: 33px 48px 28px 48.4px;
+  border-radius: 23.183px;
+  color: var(--color-white);
+}
+
+.feature-card--pink {
+  background: var(--color-pink);
+}
+
+.feature-card--lavender {
+  background: var(--color-lavender);
+}
+
+.feature-card--peach {
+  background: var(--color-peach);
+}
+
+.feature-card--plum {
+  background: var(--color-purple-deep);
+}
+
+.feature-card--orange {
+  background: var(--color-orange);
+}
+
+.feature-card--ink {
+  background: var(--color-card-dark);
+}
+
+/* Light cards take ink text (white on lavender / peach / orange is below 4.5:1 for the body text) */
+.feature-card--lavender,
+.feature-card--peach,
+.feature-card--orange {
+  color: var(--color-ink);
+}
+
+.feature-card h3 {
+  font-weight: 500;
+  font-size: 20.94px;
+  line-height: 1.5;
+}
+
+.feature-card p {
+  max-width: 345px;
+  margin-top: 15px;
+  font-size: 11.966px;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+.feature-card__icon {
+  position: absolute;
+}
+
+.feature-card__icon--1 {
+  top: 58.5px;
+  right: 64.7px;
+}
+
+.feature-card__icon--2 {
+  top: 59.35px;
+  right: 51.8px;
+  transform: rotate(-5.72deg);
+}
+
+.feature-card__icon--3 {
+  top: 58px;
+  right: 58.6px;
+}
+
+.features__actions {
+  position: relative;
+  z-index: 1; /* always above the wheel's cards */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22.7px;
+  margin-top: 39.8px;
+}
+
+.features__actions .btn {
+  min-width: 211.88px;
+  height: 60.58px;
+  border-radius: 17.948px;
+}
+
+.features__actions .btn--dark {
+  background: #000;
+}
+
+@media (max-width: 1240px) {
+  .features {
+    background: linear-gradient(to bottom, var(--color-white) 0 40%, var(--color-bg) 40%);
+  }
+
+  .features__body {
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .features__media {
+    width: 100%;
+    max-width: 594px;
+  }
+
+  .features__column {
+    width: 100%;
+    max-width: 598.64px;
+    padding-top: 0;
+  }
+
+  .features__ghosts {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .features {
+    padding: calc(var(--section-space) - 56px) 16px var(--section-half);
+  }
+
+  .features__title {
+    font-size: 36px;
+    line-height: 48px;
+  }
+
+  .features__title span::after {
+    top: 38px;
+    left: -8px;
+    width: 196px;
+    height: 16px;
+  }
+
+  .feature-card {
+    padding: 24px 104px 24px 24px;
+  }
+
+  /* Narrow cards wrap to more lines; give each slot a little more height */
+  .feature-wheel {
+    --card-h: 196px;
+    --gap: 16px;
+    --tilt: 12deg;
+    --depth: 0.035;
+  }
+
+  .feature-card p {
+    margin-top: 10px;
+    text-align: left;
+  }
+
+  .feature-card__icon {
+    transform-origin: center;
+    scale: 0.75;
+  }
+
+  .feature-card__icon--1,
+  .feature-card__icon--3 {
+    top: 24px;
+    right: 20px;
+  }
+
+  .feature-card__icon--2 {
+    top: 20px;
+    right: 14px;
+  }
+
+  .features__actions .btn {
+    flex: 1;
+    min-width: 0;
+  }
+}

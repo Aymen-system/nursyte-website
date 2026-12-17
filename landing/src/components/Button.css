@@ -1,0 +1,53 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 169px;
+  height: 54px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  text-transform: capitalize;
+  white-space: nowrap;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-purple);
+  outline-offset: 3px;
+}
+
+.btn--primary {
+  background: var(--color-orange);
+}
+
+.btn--dark {
+  background: var(--color-ink);
+}
+
+.btn--soft {
+  background: var(--color-card-peach);
+  color: #000;
+}
+
+.btn--outline-light {
+  background: transparent;
+  border: 1.6px solid var(--color-white);
+}
+
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.08);
+  filter: none;
+}

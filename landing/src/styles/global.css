@@ -1,0 +1,137 @@
+:root {
+  /* Colors (from the Figma file) */
+  --color-bg: #fcf1e4;
+  --color-white: #ffffff;
+  --color-ink: #131313;
+  --color-ink-strong: #0b0b0b;
+  --color-muted: #5c5c5c;
+  --color-subtle: #9c9c9c;
+  --color-border: #d9d9d9;
+  --color-orange: #ff6812;
+  --color-peach: #faa961;
+  --color-pink: #d80576;
+  --color-magenta: #d50f79;
+  --color-purple: #956cd6;
+  --color-purple-deep: #70219e;
+  --color-lavender: #a381e8;
+  --color-lilac: #e4d3ff;
+  --color-card-dark: #272727;
+  --color-card-peach: #ffe6d2;
+  --color-steps-bg: #ffebd3;
+
+  /* Type */
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-sora: 'Sora', system-ui, sans-serif;
+
+  /* Radii */
+  --radius-btn: 15px;
+  --radius-card: 29px;
+  --radius-pill: 999px;
+
+  /* Motion (shared across sections) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* entrances: fast start, soft landing */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* ambient / parallax */
+  --dur-hover: 250ms;
+
+  /* Vertical rhythm between homepage sections: one unit (S) separates the content of two
+     consecutive sections. Cream sections pad S/2 top and bottom (S/2 + S/2 = S between them);
+     coloured bands (Use cases, CTA) pad S inside and keep S/2 outside, so their content sits S
+     from their edges and the neighbouring content sits S away on the other side. */
+  --section-space: 120px;
+  --section-half: calc(var(--section-space) / 2);
+}
+
+@media (max-width: 1240px) {
+  :root {
+    --section-space: 96px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-space: 72px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Shared section heading pattern (Pricing, Testimonials, How it works) */
+.section-heading {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 72px;
+  text-transform: capitalize;
+  color: var(--color-ink);
+}
+
+.section-lead {
+  max-width: 672px;
+  margin: 16px auto 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 27px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 768px) {
+  .section-heading {
+    font-size: 34px;
+    line-height: 1.25;
+  }
+  .section-lead {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}

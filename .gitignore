@@ -1,0 +1,44 @@
+# --- Not part of the website source ---
+# Local zip snapshots made before releases (pre-Git history)
+/backups/
+# Launch-film video production project (rushes, Premiere/After Effects, exports)
+/launch-film/
+
+# Server-specific deployment scripts (kept on this computer only)
+/landing/scripts/
+*-azure.ps1
+
+# --- Dependencies and build output ---
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# --- Environment and secrets ---
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.pfx
+
+# --- Logs ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# --- Editors and OS ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Local Claude Code files (internal notes stay on this computer) ---
+.claude/settings.local.json
+/CLAUDE.md

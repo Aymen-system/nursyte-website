@@ -1,0 +1,268 @@
+.usecases {
+  /* band: S inside, S/2 outside */
+  --uc-gap: 24px;
+  --uc-per-view: 3;
+  margin: var(--section-half) 0;
+  padding: var(--section-space) 0;
+  background: var(--color-white);
+}
+
+/* Heading and cards share one centred container, so their edges align */
+.usecases__inner {
+  max-width: 1344px; /* 1296px of content + 2 × 24px */
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.usecases__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.usecases__eyebrow {
+  font-weight: 500;
+  font-size: 24px;
+  text-transform: capitalize;
+  color: var(--color-orange);
+}
+
+.usecases__title {
+  max-width: 914px;
+  margin-top: 23px;
+  font-weight: 600;
+  font-size: 72px;
+  line-height: 64px;
+  text-transform: capitalize;
+  color: var(--color-ink);
+}
+
+/* Previous / next: minimal round buttons, right of the heading */
+.usecases__nav {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.usecases__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out),
+    opacity var(--dur-hover) var(--ease-out);
+}
+
+.usecases__arrow:hover:not(:disabled) {
+  border-color: var(--color-orange);
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+.usecases__arrow:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+.usecases__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Cards row: exactly --uc-per-view cards in view (no partial card), snap scrolling, no scrollbar */
+.usecases__track {
+  display: flex;
+  gap: var(--uc-gap);
+  margin: 56px 0 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.usecases__track::-webkit-scrollbar {
+  display: none;
+}
+
+.usecases__track:focus-visible {
+  outline: 3px solid var(--color-purple);
+  outline-offset: -3px;
+  border-radius: 25.682px;
+}
+
+.usecase {
+  display: flex;
+  flex: 0 0 calc((100% - (var(--uc-per-view) - 1) * var(--uc-gap)) / var(--uc-per-view));
+  flex-direction: column;
+  padding: 30px 32px 30px;
+  border-radius: 25.682px;
+  background: var(--color-bg);
+  scroll-snap-align: start;
+}
+
+/* Number + audience label, icon top-right */
+.usecase__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 57px; /* tallest icon: headlines start on the same line in every card */
+}
+
+.usecase__number,
+.usecase__audience {
+  font-weight: 500;
+  font-size: 14.568px;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+.usecase--magenta .usecase__number {
+  color: var(--color-magenta);
+}
+.usecase--magenta .usecase__audience {
+  color: #d50b76;
+}
+.usecase--orange .usecase__number,
+.usecase--orange .usecase__audience {
+  color: var(--color-orange);
+}
+.usecase--purple .usecase__number,
+.usecase--purple .usecase__audience {
+  color: var(--color-purple-deep);
+}
+.usecase--lavender .usecase__number {
+  color: var(--color-purple);
+}
+.usecase--lavender .usecase__audience {
+  color: var(--color-lavender);
+}
+
+.usecase__icon {
+  flex-shrink: 0;
+}
+
+.usecase__icon--3 {
+  transform: rotate(8.56deg);
+}
+
+.usecase__title {
+  margin-top: 26px;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.3;
+  text-transform: capitalize;
+  color: var(--color-ink);
+}
+
+.usecase__text {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  text-transform: capitalize;
+  color: var(--color-muted);
+}
+
+/* Tags sit on the bottom edge of every card (equal card heights, no dead space) */
+.usecase__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 26px 0 0;
+  list-style: none;
+}
+
+.usecase__tags li {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border: 0.601px solid var(--color-purple-deep);
+  border-radius: 21.631px;
+  background: var(--color-white);
+  font-size: 12px;
+  line-height: 1.23;
+  text-transform: capitalize;
+  white-space: nowrap;
+  color: #6b5e55;
+}
+
+/* Tablet: two cards in view */
+@media (max-width: 1100px) {
+  .usecases {
+    --uc-per-view: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .usecases__inner {
+    padding: 0 16px;
+  }
+
+  .usecases__eyebrow {
+    font-size: 18px;
+  }
+
+  .usecases__title {
+    margin-top: 12px;
+    font-size: 40px;
+    line-height: 1.1;
+  }
+
+  .usecases__track {
+    --uc-gap: 16px;
+    margin-top: 32px;
+  }
+
+  .usecases__arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Phones: one card in view; arrows move under the heading, on the right */
+@media (max-width: 640px) {
+  .usecases {
+    --uc-per-view: 1;
+  }
+
+  .usecases__header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .usecases__nav {
+    align-self: flex-end;
+    padding-bottom: 0;
+  }
+
+  .usecase {
+    padding: 26px 24px;
+  }
+
+  .usecase__title {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .usecases__arrow {
+    transition: none;
+  }
+}

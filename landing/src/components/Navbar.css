@@ -1,0 +1,272 @@
+/* ---------- Sticky bar ----------
+   The bar is fixed to the viewport (the Hero clips its overflow and ends after the first screen,
+   so `position: sticky` couldn't follow the page). A spacer of exactly its height (--nav-h,
+   measured in Navbar.tsx) keeps the layout unchanged. At the very top the bar is identical to
+   the original header; once scrolled it gets a translucent cream surface, a light blur and a
+   hairline, and its content is centred in the same height (no size change). Above every
+   section, below the Book a Demo modal (z-index 1000). */
+html {
+  scroll-padding-top: var(--nav-h, 0px); /* anchor targets land below the bar */
+}
+
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  /* At the top: an opaque surface in the page's own cream (identical look). A fixed layer must be
+     opaque for Chrome to keep subpixel text anti-aliasing; transparent, the nav text went grey-AA. */
+  background-color: var(--color-bg);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    backdrop-filter 0.25s ease;
+}
+
+.nav-bar.is-scrolled {
+  background-color: rgba(252, 241, 228, 0.82); /* --color-bg, translucent */
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  box-shadow:
+    0 1px 0 rgba(19, 19, 19, 0.06),
+    0 10px 30px -24px rgba(19, 19, 19, 0.35);
+}
+
+.nav-bar.is-scrolled .nav {
+  padding-top: 24px;
+  padding-bottom: 24px; /* 24 + 48 + 24 = the original 96px */
+}
+
+.nav-spacer {
+  height: var(--nav-h, 96px);
+}
+
+.nav {
+  position: relative;
+  z-index: 20;
+  transition: padding 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  margin: 0 auto;
+  /* Fixed height keeps the hero below at its design position (header area ends at y=96) */
+  min-height: 96px;
+  padding: 42px 42px 0 56px;
+  /* Quick, independent fade-in on load (opacity only, so fine with reduced motion).
+     `backwards`, not `both`: once finished nothing stays applied, so the nav isn't kept on
+     its own compositor layer (which would soften its text anti-aliasing). */
+  animation: nav-fade-in 350ms ease-out backwards;
+}
+
+@keyframes nav-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nav__logo img {
+  width: 183px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.nav__menu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  /* 124px from the 1440 design, shrinking linearly to 48px at 1280 (no crowding in between) */
+  margin-left: clamp(48px, calc(47.5vw - 560px), 124px);
+}
+
+.nav__links {
+  display: flex;
+  /* 76px from the 1440 design, shrinking linearly to 40px at 1280 */
+  gap: clamp(40px, calc(22.5vw - 248px), 76px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Fixed item widths from the design keep the link rhythm identical */
+.nav__links li {
+  display: flex;
+  justify-content: center; /* a label slightly wider than its slot stays centred in it */
+  text-align: center;
+}
+.nav__links li:nth-child(1) {
+  width: 78px;
+}
+.nav__links li:nth-child(2) {
+  width: 75px;
+}
+.nav__links li:nth-child(n + 3) {
+  width: 93px;
+}
+
+.nav__links a {
+  display: block;
+  padding: 10px 0;
+  font-size: 16px;
+  white-space: nowrap; /* "How It Works" is one label, never two lines */
+  text-transform: capitalize;
+  color: var(--color-ink);
+  transition: color 0.15s ease;
+}
+
+.nav__links a:hover {
+  color: var(--color-orange);
+}
+
+.nav__actions {
+  display: flex;
+  gap: 12.2px;
+}
+
+/* Compact header buttons */
+.nav__actions .btn {
+  min-width: 128.866px;
+  height: 41.176px;
+  padding: 0 14px;
+  border-radius: 11.438px;
+  font-size: 12.2px;
+}
+
+.nav__auth {
+  gap: 0;
+  cursor: default;
+}
+
+.nav__auth:hover {
+  transform: none;
+  filter: none;
+}
+
+/* Make each half of the pill a full-height click target */
+.nav__auth a {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+
+.nav__auth a:hover {
+  color: var(--color-orange);
+}
+
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-ink);
+  cursor: pointer;
+}
+
+.nav__toggle span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-white);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav--open .nav__toggle span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav--open .nav__toggle span:nth-child(2) {
+  opacity: 0;
+}
+.nav--open .nav__toggle span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Same breakpoint as the Hero's side padding (≤1279), so logo and headline always align */
+@media (max-width: 1279px) {
+  .nav {
+    min-height: 86px;
+    padding: 32px 32px 0;
+  }
+  .nav__menu {
+    margin-left: 48px;
+  }
+  .nav__links {
+    gap: 40px;
+  }
+  .nav-bar.is-scrolled .nav {
+    padding-top: 19px;
+    padding-bottom: 19px; /* = the original 86px */
+  }
+}
+
+/* Three header buttons + links need ~1170px; collapse to the menu below that */
+@media (max-width: 1199px) {
+  .nav {
+    min-height: 0;
+    padding: 20px 16px 0;
+  }
+  .nav__logo img {
+    width: 140px;
+    height: auto;
+  }
+  .nav__toggle {
+    display: flex;
+  }
+  .nav__menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 16px;
+    right: 16px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    margin: 0;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--color-white);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    /* the bar is fixed now: a long menu scrolls inside itself on short screens */
+    max-height: calc(100vh - var(--nav-h, 64px) - 24px);
+    overflow-y: auto;
+  }
+  .nav-bar.is-scrolled .nav {
+    padding-top: 10px;
+    padding-bottom: 10px; /* 10 + 44 (menu button) + 10 = the original 64px */
+  }
+  .nav--open .nav__menu {
+    display: flex;
+  }
+  .nav__links {
+    flex-direction: column;
+    gap: 0;
+  }
+  .nav__links li {
+    width: auto !important;
+    text-align: left;
+  }
+  .nav__actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .nav__actions .btn {
+    height: 48px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-bar,
+  .nav {
+    transition: none;
+  }
+}

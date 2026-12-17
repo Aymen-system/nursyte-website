@@ -1,0 +1,87 @@
+.demo {
+  position: relative;
+  /* S between the Hero's geometric strip (which ends 24px above the Hero's edge) and the preview */
+  padding: calc(var(--section-space) - 24px) 16px 56px;
+  overflow: hidden;
+  background: linear-gradient(to top, var(--color-white) 0 175px, transparent 175px);
+}
+
+.demo__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.demo__stack {
+  position: relative;
+  width: 100%;
+  max-width: 1016px;
+  margin: 0 auto;
+  aspect-ratio: 1016 / 669.64;
+}
+
+.demo__layer,
+.demo__screen {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 20px 20px 0 0;
+}
+
+.demo__layer--3 {
+  top: 2.19%;
+  width: 94.11%;
+  height: 86.68%;
+  background: rgba(255, 255, 255, 0.21);
+}
+
+.demo__layer--2 {
+  top: 0;
+  width: 91.53%;
+  height: 84.33%;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.demo__layer--1 {
+  top: 4.7%;
+  width: 96.69%;
+  height: 89.18%;
+  background: rgba(255, 255, 255, 0.46);
+}
+
+.demo__screen {
+  top: 7.84%;
+  width: 100%;
+  height: 92.16%;
+  overflow: hidden;
+}
+
+/* The former still: identical rendering, now the video's poster and fallback. */
+.demo__poster,
+.demo__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.demo__poster {
+  object-fit: cover;
+}
+
+/* 16:9 film in the unchanged frame: never cropped or stretched. The few px left above/below are
+   filled with the film's own background colour, so they read as part of the picture. */
+.demo__video {
+  object-fit: contain;
+  background: #fdf1e5;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out, ease-out);
+}
+
+.demo__screen.is-playing .demo__video {
+  opacity: 1;
+}

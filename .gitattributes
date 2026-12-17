@@ -1,0 +1,22 @@
+# Normalize line endings for text files (stored as LF in the repository)
+* text=auto
+
+# Binary assets: never diff or convert
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.mp4  binary
+*.webm binary
+*.mov  binary
+*.woff  binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
+*.zip  binary
+*.pdf  binary
+
+# Lockfile: treat as generated in diffs
+package-lock.json -diff linguist-generated=true

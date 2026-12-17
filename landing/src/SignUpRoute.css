@@ -1,0 +1,11 @@
+/* Integration fixes for the exported Sign Up package (its own files stay unchanged).
+ *
+ * ≤860px: the decorative panel should shrink to a 120px strip above the form. In the export,
+ * `.nsu-art { flex: 1 }` (flex-basis 0) wins over its `height: 120px` inside the auto-height
+ * column, so the strip collapsed to 0 and the logo tab overlapped the form's eyebrow.
+ * Same fix as the Book a Demo modal export uses for its strip (`flex: 0 0 88px`). */
+@media (max-width: 860px) {
+  .nsu-su .nsu-art {
+    flex: 0 0 120px;
+  }
+}

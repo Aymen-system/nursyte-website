@@ -1,0 +1,13 @@
+/* Masked line reveal (only present while a heading animates; the original text is restored after) */
+.m-line {
+  display: block;
+  overflow: hidden;
+  /* room for descenders without changing the line box */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.m-line__inner {
+  display: block;
+  white-space: nowrap;
+}
