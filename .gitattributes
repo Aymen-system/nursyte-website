@@ -1,5 +1,6 @@
-# Normalize line endings for text files (stored as LF in the repository)
-* text=auto
+# Normalize line endings: LF in the repository and on checkout, on every OS,
+# so builds are byte-identical whatever core.autocrlf is set to
+* text=auto eol=lf
 
 # Binary assets: never diff or convert
 *.png  binary
